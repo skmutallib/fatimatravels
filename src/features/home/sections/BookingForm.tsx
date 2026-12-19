@@ -103,6 +103,7 @@ const timeOptions = Array.from({ length: 24 }, (_, hour24) => {
 export default function BookingForm() {
   const [activeTab, setActiveTab] = useState<TabKey>("main");
   const [pickupLocation, setPickupLocation] = useState("");
+  const [dropoffLocation, setDropoffLocation] = useState("");
   const [pickupDate, setPickupDate] = useState<Date | null>(() => new Date());
   const [dropoffDate, setDropoffDate] = useState<Date | null>(() => {
     const d = new Date();
@@ -135,6 +136,7 @@ export default function BookingForm() {
       "",
       `*Trip Type:* ${tripType}`,
       pickupLocation && `*Pickup Location:* ${pickupLocation}`,
+      dropoffLocation && `*Drop-off Location:* ${dropoffLocation}`,
       pickupDate && `*Pickup Date:* ${formatDate(pickupDate)}`,
       pickupTime && `*Pickup Time:* ${pickupTime}`,
       dropoffDate && `*Drop-off Date:* ${formatDate(dropoffDate)}`,
@@ -202,7 +204,7 @@ export default function BookingForm() {
         </div>
 
         {/* Fields */}
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_auto] lg:items-end">
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 md:items-end lg:grid-cols-3 xl:grid-cols-[1.2fr_1.2fr_1.1fr_0.8fr_1.1fr_auto] xl:gap-4">
           {/* Pick-up Location */}
           <div>
             <label className="mb-1.5 block text-sm font-medium text-zinc-500">
@@ -211,6 +213,24 @@ export default function BookingForm() {
             <LocationAutocomplete
               value={pickupLocation}
               onChange={setPickupLocation}
+              placeholder="Enter city or location"
+              className="w-full rounded-lg border border-zinc-200 px-4 py-3 pr-10 text-[15px] text-zinc-800 placeholder:text-zinc-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              icon={
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                  <LocationIcon />
+                </span>
+              }
+            />
+          </div>
+
+          {/* Drop-off Location */}
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-zinc-500">
+              Drop-off Location
+            </label>
+            <LocationAutocomplete
+              value={dropoffLocation}
+              onChange={setDropoffLocation}
               placeholder="Enter city or location"
               className="w-full rounded-lg border border-zinc-200 px-4 py-3 pr-10 text-[15px] text-zinc-800 placeholder:text-zinc-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               icon={
